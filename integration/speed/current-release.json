@@ -1,18 +1,18 @@
 {
   "format": 1,
-  "profile": "build/profiles/mtpdecode2.json",
-  "materials": "artifacts/mtpdecode2-cp312-cu130-sm120",
-  "consumer_contract": "integration/speed/consumer-contract-mtpdecode2.json",
+  "profile": "build/profiles/mtpdecode3.json",
+  "materials": "artifacts/mtpdecode3-cp312-cu130-sm120",
+  "consumer_contract": "integration/speed/consumer-contract-mtpdecode3.json",
   "weight_source_lock": "model-weights/qwen3.8-flash-next-gguf-q2/source-lock.json",
   "mtp_manifest": "model-weights/qwen3.8-flash-next-gguf-q2/mtp-runtime.json",
   "input_sha256": {
-    "build/profiles/mtpdecode2.json": "3016fa6f91f619e4f586c72924a8cafeff0368270f77666c2443c842a6196b27",
+    "build/profiles/mtpdecode3.json": "04d14b6f700bc92d86bee771eeda9d93b6c221b2cba7134ccd3945ce0a56c143",
     "model-weights/qwen3.8-flash-next-gguf-q2/source-lock.json": "0081fa2c0290559c7e8b5d218b2eb0834424b483f16f55031b623e236a20dff5",
     "model-weights/qwen3.8-flash-next-gguf-q2/mtp-runtime.json": "610c51dadbfa1b38775a88da708270c0084c84214d934d9192542267f68dc81d",
-    "integration/speed/presets/flash-next-sm120-auto.json": "467c7c94cdfb52e4aea4562be051c6107f53c475a4332df8741b21d7e9068280",
-    "integration/speed/consumer-contract-mtpdecode2.json": "a58d974a2e5690daec912301b1838f27a83e3e4d7fce10b68aec44abc70f4948"
+    "integration/speed/presets/flash-next-sm120-auto.json": "dec418ccaee4e719dfa6f3caa75e615624cb49dc09a68100ac75c70e0b5361ad",
+    "integration/speed/consumer-contract-mtpdecode3.json": "fec3d282d61f3cb0721ed590f2d261a4d8520d49b10e5533988f79aae268e7b9"
   },
-  "version": "0.1.3+speed.mtpdecode2",
+  "version": "0.1.3+speed.mtpdecode3",
   "mtp_default_enabled": false,
   "speed_preset": "integration/speed/presets/flash-next-sm120-auto.json",
   "scope": "Current Windows x64 CPython 3.12 SM120 materials and portable Q2 GGUF/MTP model format for any Speed branch with a matching release contract; Speed owns automatic 16GiB/32GiB resource tiers."

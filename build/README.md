@@ -1,6 +1,6 @@
 # 构建 FreeToken Windows wheel 和 AOT
 
-当前 [release](../integration/speed/current-release.json) 选择 mtpdecode2 profile、固定上游归档、65 个有序补丁及 AOT 规格。完整构建生成 3 个原生模块和 27 项 AOT DLL；直接消费现成材料见 [Speed 接入](../docs/speed-integration.md)。默认入口均来自本仓库 main，无需其他开发分支。
+当前 [release](../integration/speed/current-release.json) 选择 mtpdecode3 profile、固定上游归档、66 个有序补丁及 AOT 规格。完整构建生成 3 个原生模块和 27 项 AOT DLL；直接消费现成材料见 [Speed 接入](../docs/speed-integration.md)。默认入口均来自本仓库 main，无需其他开发分支。
 
 ## 准备环境
 
@@ -52,6 +52,15 @@ uv pip install --python $python -r build/requirements.lock.txt
 
 源码检查默认使用当前 profile。更换 profile 时同时传 `--profile`。新产物状态为 `built_requires_runtime_validation`；安装该 wheel、显式使用新 kernel-cache 后完成 GPU 组件及 Speed OFF/ON 推理检查，再用于交付。重编译二进制可与仓内版本不同，Speed 不固定其 SHA。
 
+## 离线单进程端口修订（SIL-1436）
+
+mtpdecode3 只修改调度配置和 Python 版本。离线单进程用端口 0 让系统在监听时分配端口，其他模式继承原地址。以下命令复用 mtpdecode2 的 3 个原生模块和 27 个 DLL，不重新编译。
+
+```powershell
+python -B build/derive_python_materials.py --profile build/profiles/mtpdecode3.json --base-profile build/profiles/mtpdecode2.json --base-materials artifacts/mtpdecode2-cp312-cu130-sm120 --output D:\builds\ft-port
+python -B tools/validate_python_revision.py --materials D:\builds\ft-port --base-profile build/profiles/mtpdecode2.json
+```
+
 ## 使用另一套工具链
 
 保持当前 profile 不变，在仓库外复制它并增加 `build_toolchain`，例如：
@@ -84,7 +93,7 @@ $baseMaterials = Join-Path artifacts ($baseName + '-cp312-cu130-sm120')
 
 ## 当前 MTP decode 交付
 
-main 默认的 `mtpdecode2` profile 包含草稿 attention、验证卷积、验证元数据和专家缓存调度优化。新增 Triton 内核仍需运行时形状编译。
+main 默认的 `mtpdecode3` profile 包含草稿 attention、验证卷积、验证元数据和专家缓存调度优化。新增 Triton 内核仍需运行时形状编译。
 
 上节的重新封装生成当前版本。对新输出显式核对当前 profile 与配套原生材料：
 

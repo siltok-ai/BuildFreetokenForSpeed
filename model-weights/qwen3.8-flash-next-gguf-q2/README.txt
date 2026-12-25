@@ -6,7 +6,7 @@ Flash Next GGUF Q2 资源包
 MTP 单独来自官方 Qwen/Qwen3.8-Flash-Next；它不在原始 GGUF 中。
 不需要 RadixArk、NVFP4 主模型、BF16 主模型或下载/转换临时缓存。
 
-准备：安装包含 FreeToken 0.1.3+speed.mtpdecode2 的配套 Speed。
+准备：安装包含 FreeToken 0.1.3+speed.mtpdecode3 的配套 Speed。
 软件运行库和 AOT 由 Speed 安装包提供；本包不代替 Speed 安装器或设备许可证。
 当前包声明auto资源档位，适用于Windows x64、SM120，建议64GiB主机内存。
 Speed自动选择16GiB或32GiB档，5070Ti使用14.5GiB模型显存估值与较小专家池，
