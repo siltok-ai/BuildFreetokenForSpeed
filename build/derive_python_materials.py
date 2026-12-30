@@ -71,6 +71,7 @@ PYTHON_ONLY_CHANGES = {
     'python/freetoken/models/qwen4_exp/mtp_runtime.py',
     'python/freetoken/models/qwen4_exp/mtp_state.py',
     'python/freetoken/scheduler/cache.py',
+    'python/freetoken/scheduler/config.py',
     'python/freetoken/scheduler/scheduler.py',
     'python/freetoken/scheduler/status.py',
     'tests/kvcache/test_linear_state_pool_alloc.py',

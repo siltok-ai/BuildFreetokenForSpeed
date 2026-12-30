@@ -1,6 +1,6 @@
 # FreeToken 定制补丁
 
-当前有序目录由 [current-release.json](../integration/speed/current-release.json) 指向的 profile 选择，即 [mtpdecode2-series.json](mtpdecode2-series.json)。它包含65个补丁；构建按JSON顺序应用，不能按文件名排序，也不能只应用最后一个补丁。
+当前有序目录由 [current-release.json](../integration/speed/current-release.json) 指向的 profile 选择，即 [mtpdecode3-series.json](mtpdecode3-series.json)。它包含66个补丁；构建按JSON顺序应用，不能按文件名排序，也不能只应用最后一个补丁。
 
 ## 当前功能
 
@@ -13,10 +13,11 @@
 | 49–57 | stop/采样/输出预算边界，以及主存加载和 Windows Q2 等待策略 |
 | 58 | checkpoint 相对 GGUF 路径与可搬迁加载 |
 | 59–65 | MTP 草稿 attention、验证卷积、专家选择、验证元数据、版本和内核回归 |
+| 66 | SIL-1436：离线单进程通信组使用系统分配的端口，多进程组保留共享地址 |
 
 每项的 `title`、`files` 和 patch 正文给出具体改动。补丁文件名保留原标识，部分名称沿用开发阶段命名。当前功能由完整序列叠加形成。
 
-main 默认选择 [mtpdecode2 profile](../build/profiles/mtpdecode2.json)，构建步骤见[当前交付说明](../build/README.md#当前-mtp-decode-交付)。完整序列及必要原生复用输入均在本仓库中。
+main 默认选择 [mtpdecode3 profile](../build/profiles/mtpdecode3.json)，构建步骤见[当前交付说明](../build/README.md#当前-mtp-decode-交付)。完整序列及必要原生复用输入均在本仓库中。
 
 ## 重放和修改
 

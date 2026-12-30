@@ -1,0 +1,22 @@
+diff --git a/python/freetoken/scheduler/config.py b/python/freetoken/scheduler/config.py
+--- a/python/freetoken/scheduler/config.py
++++ b/python/freetoken/scheduler/config.py
+@@ -23,6 +23,12 @@
+     _unique_suffix: str = field(default_factory=_get_pid_suffix)
+ 
+     @property
++    def distributed_addr(self) -> str:
++        if self.offline_mode and self.tp_info.size == 1:
++            return "tcp://127.0.0.1:0"
++        return super().distributed_addr
++
++    @property
+     def zmq_backend_addr(self) -> str:
+         return "ipc:///tmp/freetoken_0" + self._unique_suffix
+ 
+diff --git a/python/freetoken/version.py b/python/freetoken/version.py
+--- a/python/freetoken/version.py
++++ b/python/freetoken/version.py
+@@ -1 +1 @@
+-__version__ = "0.1.3+speed.mtpdecode2"
++__version__ = "0.1.3+speed.mtpdecode3"
